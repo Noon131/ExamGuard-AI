@@ -162,15 +162,15 @@ ExamGuard-AI/
 └── README.md
 ```
 
-## 👩‍💻 Team
+## 👥 Team
 
-| Name | Student ID |
+| Member | Responsibility |
 |---|---|
-| **Mubas Sera Noon** | 0242310005101051 |
-| Sanjila Shahan Chowdhury | 0242310005101211 |
-| Md. Shawon Ahmed | 0242310005101427 |
-| Ahsanur Rahman Nakib | 0242310005101611 |
-| Mst. Tabassum Binte Zia Prova | 0242310005101694 |
+| Mubas Sera Noon ([@Noon131](https://github.com/Noon131)) | Project Lead, Streamlit App and Deployment |
+| Sanjila Shahan Chowdhury | Dataset, EDA and Preprocessing |
+| Md. Shawon Ahmed | HOG + SVM Baseline and Faster R-CNN |
+| Ahsanur Rahman Nakib | YOLOv8n and RT-DETR Training and Tuning |
+| Mst. Tabassum Binte Zia Prova | Evaluation, Explainability and Final Testing |
 
 **Course:** CSE437 Computer Vision, Department of CSE, Daffodil International University
 **Submitted to:** Md. Shahriar Shakil, Lecturer (Senior Scale)

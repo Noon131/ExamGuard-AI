@@ -152,6 +152,11 @@ def analyse_video(detector, video_path, conf, analyse_fps=4, min_duration=1.0, u
     fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 0
     W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    ok0, first = cap.read()
+    if not ok0 or first is None or W < 32 or H < 32:
+        cap.release()
+        raise ValueError("This video has no readable frames (empty, corrupted or too small). Try another .mp4 file.")
+    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
     scale = min(1.0, 1280 / max(W, H))
     ow, oh = int(W * scale) // 2 * 2, int(H * scale) // 2 * 2
     step = max(1, round(fps / max(analyse_fps, 0.5)))
@@ -357,7 +362,18 @@ with tab_p:
     pick = c2.selectbox("…or a test-split photo", ["—"] + [p.name for p in photos])
     img = None
     if upi is not None:
-        img = cv2.imdecode(np.frombuffer(upi.getvalue(), np.uint8), cv2.IMREAD_COLOR)
+        data = upi.getvalue()
+        try:
+            img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR) if data else None
+        except cv2.error:
+            img = None
+        if img is None:
+            st.error(f"Could not read `{upi.name}` as an image. The file may be empty, corrupted or not a real "
+                     "JPG/PNG/WEBP. Please upload another photo.")
+        elif min(img.shape[:2]) < 32:
+            st.error(f"`{upi.name}` is too small ({img.shape[1]}×{img.shape[0]} px). Please upload a photo of at "
+                     "least 32×32 px.")
+            img = None
     elif pick != "—":
         img = cv2.imread(str(EXAMPLES / pick))
     if img is not None:
