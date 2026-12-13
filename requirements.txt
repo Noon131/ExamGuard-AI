@@ -1,0 +1,8 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+ultralytics==8.4.216
+streamlit>=1.45
+opencv-python-headless>=4.9
+numpy
+pandas
